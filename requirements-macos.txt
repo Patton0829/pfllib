@@ -1,0 +1,10 @@
+# Paper experiments on native Apple Silicon Python 3.11 / 3.12.
+# Matching macOS wheels: https://pytorch.org/get-started/previous-versions/#v251
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+scipy>=1.11,<2
+scikit-learn>=1.3,<2
+h5py>=3.9,<4
+matplotlib>=3.8,<4
+calmsize

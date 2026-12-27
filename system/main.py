@@ -46,7 +46,6 @@ from flcore.servers.serverscaffold import SCAFFOLD
 from flcore.servers.serverscaffoldnormnosize import SCAFFOLDSimNormNoSize
 from flcore.servers.serverfd import FD
 from flcore.servers.serverala import FedALA
-from flcore.servers.serverpac import FedPAC
 from flcore.servers.serverlg import LG_FedAvg
 from flcore.servers.servergc import FedGC
 from flcore.servers.serverfml import FML
@@ -394,6 +393,8 @@ def run(args):
             server = FedALA(args, i)
 
         elif args.algorithm == "FedPAC":
+            from flcore.servers.serverpac import FedPAC
+
             args.head = copy.deepcopy(args.model.fc)
             args.model.fc = nn.Identity()
             args.model = BaseHeadSplit(args.model, args.head)
@@ -511,7 +512,7 @@ if __name__ == "__main__":
     parser.add_argument('-go', "--goal", type=str, default="test", 
                         help="The goal for this experiment")
     parser.add_argument('-dev', "--device", type=str, default="cuda",
-                        choices=["cpu", "cuda"])
+                        choices=["cpu", "cuda", "mps", "auto"])
     parser.add_argument('-did', "--device_id", type=str, default="0")
     parser.add_argument('-data', "--dataset", type=str, default="cwru")
     parser.add_argument('-ncl', "--num_classes", type=int, default=10)
@@ -645,7 +646,13 @@ if __name__ == "__main__":
 
     os.environ["CUDA_VISIBLE_DEVICES"] = args.device_id
 
-    if args.device == "cuda" and not torch.cuda.is_available():
+    mps_available = hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
+    if args.device == "auto":
+        args.device = "cuda" if torch.cuda.is_available() else ("mps" if mps_available else "cpu")
+    elif args.device == "mps" and not mps_available:
+        print("\nMPS is not available; using CPU.\n")
+        args.device = "cpu"
+    elif args.device == "cuda" and not torch.cuda.is_available():
         print("\ncuda is not avaiable.\n")
         args.device = "cpu"
 

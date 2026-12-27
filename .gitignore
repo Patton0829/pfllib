@@ -4,6 +4,7 @@
 
 # Python / virtual env
 .venv/
+.venv-macos/
 venv/
 env/
 *.pyc
@@ -53,6 +54,12 @@ dataset/hust/Description file（描述文件）/
 !dataset/hust/figures/
 !dataset/hust/figures/**
 dataset/hust/val/
+
+# Paper HUST split (Dirichlet alpha=0.40); keep the exact prepared data.
+!dataset/hust_balanced_medium/train/
+!dataset/hust_balanced_medium/train/*.npz
+!dataset/hust_balanced_medium/test/
+!dataset/hust_balanced_medium/test/*.npz
 
 # XJTU dataset: keep generator/config/figures, ignore raw source files and generated npz splits
 dataset/xjtu/XJTU-SY_Bearing_Datasets/

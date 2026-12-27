@@ -176,7 +176,7 @@ class MemReporter():
                 total_numel, readable_size(total_mem),
             ))
 
-            if device != torch.device('cpu'):
+            if device.type == 'cuda':
                 with torch.cuda.device(device):
                     memory_allocated = torch.cuda.memory_allocated()
                 print('The allocated memory on {}: {}'.format(
@@ -185,6 +185,10 @@ class MemReporter():
                 if memory_allocated != total_mem:
                     print('Memory differs due to the matrix alignment or'
                           ' invisible gradient buffer tensors')
+            elif device.type == 'mps':
+                print('The allocated memory on {}: {}'.format(
+                    device, readable_size(torch.mps.current_allocated_memory()),
+                ))
             print('-'*LEN)
 
     def report(self, verbose: bool = False, device: Optional[torch.device] = None) -> None:
